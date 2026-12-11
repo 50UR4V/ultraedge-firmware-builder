@@ -15,72 +15,79 @@ on:
         description: "UltraEdge version (each one is built on a fixed EdgeTX version)"
         type: choice
         options:
+          - "1.3.1 beta · EdgeTX main (2026-11-19), UltraEdge 3.x export"
+          - "1.3.0 beta · EdgeTX main (2026-11-19), UltraEdge 3.x export"
+          - "1.2.2 production · EdgeTX 3.0-dev (main, 2026-08-29)"
           - "1.2.1 production · EdgeTX 3.0-dev (main, 2026-08-29)"
       radio:
-        description: "Radio. (community-unverified) = nobody has checked it on the real radio yet (EdgeTX 3.x line; the run says the status for the version you pick): bench-test before flying"
+        description: "Radio (every one in SUPPORTED-RADIOS builds; \"tested in flight\" marks the ones flown with this line)"
         type: choice
         options:
-          - "pocket · RadioMaster Pocket"
-          - "zorro · RadioMaster Zorro"
-          - "qx7 · FrSky Taranis Q X7 / Q X7S"
-          - "tx16s · RadioMaster TX16S / TX16S MKII"
-          - "x7access · FrSky Taranis Q X7 ACCESS (community-unverified)"
-          - "boxer · RadioMaster Boxer (community-unverified)"
-          - "gx12 · RadioMaster GX12 (community-unverified)"
-          - "mt12 · RadioMaster MT12 (community-unverified)"
-          - "tx12 · RadioMaster TX12 (community-unverified)"
-          - "tx12mk2 · RadioMaster TX12 MKII (community-unverified)"
-          - "t8 · RadioMaster T8 Pro / T8 Lite (community-unverified)"
-          - "t12 · Jumper T12 / T12 Pro (community-unverified)"
-          - "t12max · Jumper T12 MAX (community-unverified)"
-          - "t14 · Jumper T14 (community-unverified)"
-          - "t20 · Jumper T20 (community-unverified)"
-          - "t20v2 · Jumper T20 V2 (community-unverified)"
-          - "tlite · Jumper T-Lite (v1) (community-unverified)"
-          - "tpro · Jumper T-Pro (v1) (community-unverified)"
-          - "tprov2 · Jumper T-Pro V2 (community-unverified)"
-          - "tpros · Jumper T-Pro S (community-unverified)"
-          - "bumblebee · Jumper Bumblebee (community-unverified)"
-          - "lr3pro · BETAFPV LiteRadio 3 Pro (community-unverified)"
-          - "commando8 · iFlight Commando 8 (community-unverified)"
-          - "v14 · HelloRadioSky V14 (community-unverified)"
-          - "v14lcd · HelloRadioSky V14 LCD (community-unverified)"
-          - "x9lite · FrSky Taranis X9 Lite (community-unverified)"
-          - "x9lites · FrSky Taranis X9 Lite S (community-unverified)"
-          - "xlite · FrSky Taranis X-Lite (community-unverified)"
-          - "xlites · FrSky Taranis X-Lite S / Pro (community-unverified)"
-          - "x9d · FrSky Taranis X9D (community-unverified)"
-          - "x9dp · FrSky Taranis X9D Plus (community-unverified)"
-          - "x9dp2019 · FrSky Taranis X9D Plus 2019 (community-unverified)"
-          - "x9e · FrSky Taranis X9E (community-unverified)"
-          - "x10 · FrSky Horus X10 / X10S (community-unverified)"
-          - "x10express · FrSky Horus X10 / X10S Express (community-unverified)"
-          - "x12s · FrSky Horus X12S (community-unverified)"
-          - "t15 · Jumper T15 (community-unverified)"
-          - "t16 · Jumper T16 (community-unverified)"
-          - "t18 · Jumper T18 (community-unverified)"
-          - "f16 · Fatfish F16 (community-unverified)"
-          - "v16 · HelloRadioSky V16 (community-unverified)"
-          - "nv14 · FlySky Nirvana NV14 (community-unverified)"
-          - "el18 · FlySky Elysium EL18 (community-unverified)"
-          - "pl18 · FlySky Paladin PL18 (community-unverified)"
-          - "pl18ev · FlySky Paladin PL18EV (community-unverified)"
-          - "pl18u · FlySky Paladin PL18U (community-unverified)"
-          - "nb4p · FlySky Noble NB4+ (community-unverified)"
-          - "tx15 · RadioMaster TX15 (community-unverified)"
-          - "gx15 · RadioMaster GX15 (community-unverified)"
-          - "tx16smk3 · RadioMaster TX16S MK3 (community-unverified)"
-          - "t15pro · Jumper T15 Pro (community-unverified)"
-          - "t22 · Jumper T22 (community-unverified)"
-          - "v12 · HelloRadioSky V12 (community-unverified)"
-          - "st16 · FlySky ST16 (community-unverified)"
-          - "pa01 · FlySky PA01 (community-unverified)"
-          - "c14 · iFlight Commando 14 (community-unverified)"
+          - "pocket · RadioMaster Pocket (tested in flight)"
+          - "zorro · RadioMaster Zorro (tested in flight)"
+          - "qx7 · FrSky Taranis Q X7 / Q X7S (tested in flight)"
+          - "tx16s · RadioMaster TX16S / TX16S MKII (tested in flight)"
+          - "x7access · FrSky Taranis Q X7 ACCESS"
+          - "boxer · RadioMaster Boxer"
+          - "gx12 · RadioMaster GX12"
+          - "mt12 · RadioMaster MT12"
+          - "tx12 · RadioMaster TX12"
+          - "tx12mk2 · RadioMaster TX12 MKII"
+          - "t8 · RadioMaster T8 Pro / T8 Lite"
+          - "t12 · Jumper T12 / T12 Pro"
+          - "t12max · Jumper T12 MAX"
+          - "t14 · Jumper T14"
+          - "t20 · Jumper T20"
+          - "t20v2 · Jumper T20 V2"
+          - "tlite · Jumper T-Lite (v1)"
+          - "tpro · Jumper T-Pro (v1)"
+          - "tprov2 · Jumper T-Pro V2"
+          - "tpros · Jumper T-Pro S"
+          - "bumblebee · Jumper Bumblebee"
+          - "lr3pro · BETAFPV LiteRadio 3 Pro"
+          - "commando8 · iFlight Commando 8"
+          - "v14 · HelloRadioSky V14"
+          - "v14lcd · HelloRadioSky V14 LCD"
+          - "x9lite · FrSky Taranis X9 Lite"
+          - "x9lites · FrSky Taranis X9 Lite S"
+          - "xlite · FrSky Taranis X-Lite"
+          - "xlites · FrSky Taranis X-Lite S / Pro"
+          - "x9d · FrSky Taranis X9D"
+          - "x9dp · FrSky Taranis X9D Plus"
+          - "x9dp2019 · FrSky Taranis X9D Plus 2019"
+          - "x9e · FrSky Taranis X9E"
+          - "x10 · FrSky Horus X10 / X10S"
+          - "x10express · FrSky Horus X10 / X10S Express"
+          - "x12s · FrSky Horus X12S"
+          - "t15 · Jumper T15"
+          - "t16 · Jumper T16"
+          - "t18 · Jumper T18"
+          - "f16 · Fatfish F16"
+          - "v16 · HelloRadioSky V16"
+          - "nv14 · FlySky Nirvana NV14"
+          - "el18 · FlySky Elysium EL18"
+          - "pl18 · FlySky Paladin PL18"
+          - "pl18ev · FlySky Paladin PL18EV"
+          - "pl18u · FlySky Paladin PL18U"
+          - "nb4p · FlySky Noble NB4+"
+          - "tx15 · RadioMaster TX15"
+          - "gx15 · RadioMaster GX15"
+          - "tx16smk3 · RadioMaster TX16S MK3"
+          - "t15pro · Jumper T15 Pro"
+          - "t22 · Jumper T22"
+          - "v12 · HelloRadioSky V12"
+          - "st16 · FlySky ST16"
+          - "pa01 · FlySky PA01"
+          - "c14 · iFlight Commando 14"
       ui:
-        description: "Radio menus: default = companion on black-and-white radios (settings in the app), full on colour"
+        description: "Radio menus: default = companion on black-and-white radios (settings in the app), full on colour. FULL-NO-LUA = every menu on a 512 KB radio, without Lua scripts on the radio"
         type: choice
         default: default
-        options: [default, FULL, COMPANION]
+        options: [default, FULL, COMPANION, FULL-NO-LUA]
+      wireless_mod:
+        description: "Wireless mod (AUXMOD): a Baylink (ESP32-C3) soldered to the radio's Bluetooth UART, used as AUX1; no Bluetooth trainer. Only radios that list it (1.3.1+)"
+        type: boolean
+        default: false
       language:
         description: "Radio language (EdgeTX TRANSLATIONS code: EN, DE, FR, ES, IT, CZ, …)"
         type: string
@@ -119,6 +126,8 @@ jobs:
         env:
           UE: ${{ inputs.ultraedge }}
           RADIO: ${{ inputs.radio }}
+          UI: ${{ inputs.ui }}
+          AUXMOD: ${{ inputs.wireless_mod }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -128,13 +137,21 @@ jobs:
           if (row["radios"] != "*" and radio not in row["radios"]) or radio in row.get("exclude", {}):
               why = row.get("exclude", {}).get(radio, "not in this version's radio list")
               raise SystemExit(f"::error::UltraEdge {ue} ({row['channel']}) can't build {radio}: {why}. Try the beta.")
+          if os.environ["UI"] == "FULL-NO-LUA":   # the 'nolua' image: only where the version defines it
+              v = row.get("variants", {}).get("nolua")
+              if v is None: raise SystemExit(f"::error::UltraEdge {ue} has no FULL-NO-LUA build. Pick a newer version.")
+              if radio not in v["radios"]:
+                  raise SystemExit(f"::error::FULL-NO-LUA is for radios with 512 KB of flash. {radio} has room for every menu with Lua: pick FULL.")
+          if os.environ.get("AUXMOD") == "true":   # R-AUXMOD-ALL: the wireless-mod image, only where the version defines it
+              v = row.get("variants", {}).get("auxmod")
+              if v is None: raise SystemExit(f"::error::UltraEdge {ue} has no wireless-mod (AUXMOD) build. Pick 1.3.1 or newer.")
+              if radio not in v["radios"]:
+                  raise SystemExit(f"::error::The wireless mod is for {' '.join(v['radios'])}. {radio} isn't one of them.")
+              if os.environ["UI"] == "FULL-NO-LUA": raise SystemExit("::error::Pick the wireless mod or FULL-NO-LUA, not both.")
           if radio in row.get("warn", {}):
               print(f"::warning::UltraEdge {ue} on {radio}: {row['warn'][radio]}")
           keys = {l.split("|")[0]: l.rstrip("\n").split("|") for l in open("recipe/tools/ultraedge/targets.tsv") if l.strip() and not l.startswith("#")}
           t = keys[radio]
-          verified = (ue in t[11].split()) if row.get("verified_section") else t[10] == "verified"
-          if not verified:
-              print(f"::warning::{radio} is community-unverified on UltraEdge {ue}: nobody has run the checklist on this radio with this version yet. Bench-test before flying, and please report the result.")
           if row.get("frozen"):
               print(f"::notice::UltraEdge {ue}: {row['frozen']}")
           image = row.get("image", "ghcr.io/edgetx/edgetx-dev:latest")
@@ -169,6 +186,7 @@ jobs:
         env:
           RADIO: ${{ needs.check.outputs.radio }}
           UI: ${{ inputs.ui }}
+          AUXMOD: ${{ inputs.wireless_mod }}
           LANGUAGE: ${{ inputs.language }}
           LABEL: ${{ inputs.label }}
           OPTIONS: ${{ inputs.options }}
@@ -177,7 +195,8 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE/src"
           args=(--src src --out out --lang "$LANGUAGE" --label "$LABEL" --jobs "$(nproc)")
-          [ "$UI" != default ] && args+=(--ui "$UI")
+          case "$UI" in default) ;; FULL-NO-LUA) args+=(--variant nolua) ;; *) args+=(--ui "$UI") ;; esac
+          [ "$AUXMOD" = true ] && args+=(--variant auxmod)   # R-AUXMOD-ALL
           set -f; for o in $OPTIONS; do args+=(--opt "$o"); done; set +f   # no globbing on the options; ue-build.sh validates each
           recipe/tools/ultraedge/ue-build.sh "$RADIO" "${args[@]}"
           {

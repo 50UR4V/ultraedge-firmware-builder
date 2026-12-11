@@ -28,30 +28,26 @@ You need a free GitHub account.
 3. Click **Build UltraEdge firmware ▸ Run workflow** and choose:
    - **UltraEdge version.** The current release, shown with the EdgeTX version it is built on. Production and beta
      apps use the same firmware; pair it with the app version listed for it on the Releases page.
-   - **Radio.** Radios marked **(community-unverified)** build fine, but nobody has checked them on the real radio
-     yet. See below.
+   - **Radio.** Every radio in the list builds. The ones marked **(tested in flight)** are the radios we fly
+     ourselves.
    - **Radio menus.** Leave it on *default*. Black-and-white radios then get the companion build (model and radio
      settings are made in the app, which frees the flash space UltraEdge needs); colour radios keep every menu.
+     **FULL-NO-LUA** (UltraEdge 1.3.0 and later) gives a black-and-white radio with 512 KB of flash every EdgeTX menu
+     on the radio. To make room it leaves Lua out: no Lua telemetry screens, mixer scripts or script tools on the
+     radio. Your models keep their script settings, so they work again on a build with Lua.
    - **Language**, **Version label** and **Advanced options**: optional.
 4. Click **Run workflow**. When the run turns green, open it and download **UltraEdge-fw-<radio>** under
    **Artifacts**. The zip holds the firmware (`.bin`, or `.uf2` for H750 radios) and a `.txt` describing it.
 5. Flash it as described in [FLASHING.md](https://github.com/50UR4V/edgetx-ue/blob/ultraedge/FLASHING.md).
 
 If the run turns red, its summary says why, and the full build log is under **Artifacts**. "Doesn't fit" means that radio has too little flash for this version and
-options: the companion menus or fewer advanced options.
+options: pick the companion menus, FULL-NO-LUA, or fewer advanced options.
 
-## Community-unverified radios
+## After flashing
 
-[SUPPORTED-RADIOS](https://github.com/50UR4V/edgetx-ue/blob/ultraedge/SUPPORTED-RADIOS.md) is the list of which
-radios have been checked on real hardware. A radio marked community-unverified there has only been built, not flown.
-If you have one:
-1. Flash it on the bench and check that the radio boots, the sticks and switches move the outputs, and your model
-   binds, before you fly.
-2. Plug in the UltraEdge app and check that it connects, shows telemetry and edits a model.
-3. Report what worked and what didn't in [UltraEdge-app issues](https://github.com/50UR4V/UltraEdge-app/issues), with
-   your radio and the `.txt` from your build. Passing reports move the radio to verified.
-
-Flying a build you made yourself is your call.
+Run the quick check in [SUPPORTED-RADIOS](https://github.com/50UR4V/edgetx-ue/blob/ultraedge/SUPPORTED-RADIOS.md#check-your-radio-after-flashing).
+If something doesn't work, open an issue in [UltraEdge-app issues](https://github.com/50UR4V/UltraEdge-app/issues) with
+your radio and the `.txt` from your build.
 
 ## How to tell it's yours
 
@@ -66,10 +62,18 @@ Open a Codespace on the firmware source with the UltraEdge build config:
 Then:
 
 ```bash
-tools/ultraedge/ue-build.sh list            # radios this version builds, and which are verified
+tools/ultraedge/ue-build.sh list            # radios this version builds
 tools/ultraedge/ue-build.sh tx16s           # build; the firmware lands in out/
 tools/ultraedge/ue-build.sh tx16s --lang DE --opt -DBLUETOOTH=YES
+tools/ultraedge/ue-build.sh x9d --variant nolua   # every menu on a 512 KB radio, Lua off
+tools/ultraedge/ue-build.sh xlites --variant auxmod   # 1.3.1+: wireless mod, a Baylink on the Bluetooth UART
 ```
+
+**Wireless mod (AUXMOD, 1.3.1+):** on a radio whose Bluetooth module sits on a UART (Q X7, Q X7 ACCESS, X9D Plus 2019,
+X-Lite, X-Lite S/Pro, X9 Lite S, X10 Express), a Baylink (ESP32-C3) can be soldered to that UART and used as AUX1,
+so the module bay stays free. The radio loses its Bluetooth trainer, and a factory-fitted module is held off. Pick
+**Wireless mod (AUXMOD)** in the form, or `--variant auxmod`. Only for a radio that has the mod. Radios with an AUX
+port need no mod: their standard file carries the AUX link.
 
 Right-click the file in `out/` ▸ **Download**. The same script works in EdgeTX's Docker image
 (`ghcr.io/edgetx/edgetx-dev`) and on a machine with the Arm GNU Toolchain, CMake and Python.
